@@ -32,6 +32,8 @@ The objective is to help taxi fleet managers make more efficient hourly vehicle 
 
 ChatGPT and Claude was used to assist with Python code development, debugging, Markdown formatting, and reviewing project documentation. The project author reviewed the analysis and results.
 
+Claude was also used to assist with Markdown formatting and reviewing project documentation. Claude was also used to format the qmd files.
+
 ---
 
 Fork this repository once per project...
