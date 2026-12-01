@@ -1216,7 +1216,6 @@ background: var(--navy);
 padding: 90px 88px 0 88px;
 text-align: left;
 }
-
 #title-slide h1 {
 max-width: 1110px;
 margin: 0 0 22px 0;
@@ -1225,7 +1224,6 @@ font-size: 58px;
 line-height: 1.08;
 white-space: nowrap;
 }
-
 #title-slide .subtitle {
 max-width: 900px;
 margin: 0 0 40px 0;
@@ -1233,7 +1231,6 @@ color: #b9cffd;
 font-size: 30px;
 font-weight: 400;
 }
-
 #title-slide .subtitle::after {
 content: "";
 display: block;
@@ -1242,34 +1239,28 @@ height: 5px;
 margin-top: 36px;
 background: var(--blue);
 }
-
 #title-slide .quarto-title-authors {
 display: block;
 margin: 0;
 }
-
 #title-slide .quarto-title-author {
 padding: 0;
 text-align: left;
 }
-
 #title-slide .quarto-title-author-name {
 color: white;
 font-size: 26px;
 font-weight: 700;
 }
-
 #title-slide p.date {
 margin: 8px 0 0 0;
 color: #8fa3cc;
 font-size: 20px;
 }
-
 #title-slide .slide-number,
 .reveal .slide-menu-button {
 display: none;
 }
-
 .takeaway {
 max-width: 1080px;
 margin: 0 0 24px 0;
@@ -1279,8 +1270,8 @@ font-weight: 700;
 line-height: 1.22;
 }
 .formula {
-margin: 24px 0;
-padding: 20px 28px;
+margin: 12px 0;
+padding: 8px 28px;
 border-left: 7px solid var(--blue);
 background: white;
 box-shadow: 0 8px 24px rgba(22, 33, 62, 0.08);
@@ -1290,12 +1281,12 @@ text-align: center;
 .steps {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
-gap: 18px;
-margin-top: 25px;
+gap: 16px;
+margin-top: 10px;
 }
 .step {
-min-height: 128px;
-padding: 20px;
+min-height: 0;
+padding: 14px 18px;
 border-top: 5px solid var(--blue);
 background: white;
 }
@@ -1308,11 +1299,11 @@ text-transform: uppercase;
 letter-spacing: 0.05em;
 }
 .step-text {
-font-size: 22px;
+font-size: 18px;
 line-height: 1.25;
 }
 .caveat {
-margin-top: 22px;
+margin-top: 14px;
 color: var(--gray);
 font-size: 17px;
 }
@@ -1511,7 +1502,7 @@ Set hourly Manhattan capacity with the Random Forest forecast and a shortage buf
 Step 1
 </div>
 <div class="step-text">
-Forecast recorded Manhattan pickups for the next hour
+Forecast next-hour pickups from hour, weekday, and pickups 1, 24, and 168 hours earlier
 </div>
 </div>
 <div class="step">
@@ -1519,7 +1510,7 @@ Forecast recorded Manhattan pickups for the next hour
 Step 2
 </div>
 <div class="step-text">
-Add a 231.17-pickup safety adjustment calibrated on July
+Add a 231.17-pickup buffer, the 78.95th percentile of July errors (missed pickup $15, idle capacity $4)
 </div>
 </div>
 <div class="step">
@@ -1527,7 +1518,7 @@ Add a 231.17-pickup safety adjustment calibrated on July
 Step 3
 </div>
 <div class="step-text">
-Assume two pickups per taxi-hour and round up
+Divide by two pickups per taxi-hour and round up to whole taxis
 </div>
 </div>
 </div>
@@ -1590,7 +1581,7 @@ August 2026 test set<br>744 hourly decisions
 </div>
 </div>
 <div class="test-note">
-Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.
+Trained on January–June, buffer set on July, scored on August. Loss per hour = $15 × unmet pickups + $4 × unused pickup capacity. Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.
 </div>
 </div>
 </div>
@@ -1697,7 +1688,7 @@ Random Forest compared with perfect advance knowledge of demand
 </div>
 </div>
 <div class="value-bottom">
-Random Forest captured 38.88% of the total possible improvement over the baseline.
+Random Forest captured 38.88% of the total possible improvement over the baseline. It beat the baseline at every shortage cost from $5 to $25, with 36.5%–40.4% lower loss.
 </div>
 <div class="source">
 Source: August perfect-information benchmark in analysis.ipynb. Values are modeled loss reductions, not verified financial savings.

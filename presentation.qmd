@@ -137,8 +137,8 @@ format:
 }
 
 .formula {
-  margin: 24px 0;
-  padding: 20px 28px;
+  margin: 12px 0;
+  padding: 8px 28px;
   border-left: 7px solid var(--blue);
   background: white;
   box-shadow: 0 8px 24px rgba(22, 33, 62, 0.08);
@@ -149,13 +149,13 @@ format:
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 25px;
+  gap: 16px;
+  margin-top: 10px;
 }
 
 .step {
-  min-height: 128px;
-  padding: 20px;
+  min-height: 0;
+  padding: 14px 18px;
   border-top: 5px solid var(--blue);
   background: white;
 }
@@ -170,12 +170,12 @@ format:
 }
 
 .step-text {
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
 .caveat {
-  margin-top: 22px;
+  margin-top: 14px;
   color: var(--gray);
   font-size: 17px;
 }
@@ -405,15 +405,15 @@ $$
 <div class="steps">
 <div class="step">
 <div class="step-number">Step 1</div>
-<div class="step-text">Forecast recorded Manhattan pickups for the next hour</div>
+<div class="step-text">Forecast next-hour pickups from hour, weekday, and pickups 1, 24, and 168 hours earlier</div>
 </div>
 <div class="step">
 <div class="step-number">Step 2</div>
-<div class="step-text">Add a 231.17-pickup safety adjustment calibrated on July</div>
+<div class="step-text">Add a 231.17-pickup buffer, the 78.95th percentile of July errors (missed pickup $15, idle capacity $4)</div>
 </div>
 <div class="step">
 <div class="step-number">Step 3</div>
-<div class="step-text">Assume two pickups per taxi-hour and round up</div>
+<div class="step-text">Divide by two pickups per taxi-hour and round up to whole taxis</div>
 </div>
 </div>
 
@@ -444,7 +444,7 @@ The action is a simple hourly rule. Start with the Random Forest prediction, add
 <div class="bar-label"><span>Random Forest</span><span>$2,382.85/hour</span></div>
 <div class="bar-track"><div class="bar-fill rf"></div></div>
 </div>
-<div class="test-note">Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.</div>
+<div class="test-note">Trained on January–June, buffer set on July, scored on August. Loss per hour = $15 × unmet pickups + $4 × unused pickup capacity. Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.</div>
 </div>
 </div>
 
@@ -501,7 +501,7 @@ The safety adjustment lowers shortage risk but does not eliminate it. Capacity f
 </div>
 </div>
 
-<div class="value-bottom">Random Forest captured 38.88% of the total possible improvement over the baseline.</div>
+<div class="value-bottom">Random Forest captured 38.88% of the total possible improvement over the baseline. It beat the baseline at every shortage cost from $5 to $25, with 36.5%–40.4% lower loss.</div>
 
 <div class="source">Source: August perfect-information benchmark in analysis.ipynb. Values are modeled loss reductions, not verified financial savings.</div>
 
