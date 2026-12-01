@@ -3,6 +3,7 @@ title: "Forecasting Manhattan Taxi Demand"
 subtitle: "A cost-sensitive rule for hourly fleet allocation"
 author: "Syed Junaid Uzzaman"
 date: "December 9, 2026"
+date-format: long
 title-slide-attributes:
   data-background-color: "#0b132b"
 format:
@@ -66,30 +67,64 @@ format:
   border-bottom: 3px solid var(--blue);
 }
 
-#title-slide {
-  padding: 118px 88px;
+#title-slide,
+.reveal .slides section#title-slide {
+  background: var(--navy);
+  padding: 90px 88px 0 88px;
   text-align: left;
 }
 
 #title-slide h1 {
-  max-width: 880px;
-  margin: 0 0 24px 0;
+  max-width: 1110px;
+  margin: 0 0 22px 0;
   color: white;
-  font-size: 64px;
-  line-height: 1.03;
+  font-size: 58px;
+  line-height: 1.08;
+  white-space: nowrap;
 }
 
 #title-slide .subtitle {
-  max-width: 760px;
-  margin: 0 0 72px 0;
+  max-width: 900px;
+  margin: 0 0 40px 0;
   color: #b9cffd;
-  font-size: 28px;
+  font-size: 30px;
+  font-weight: 400;
 }
 
-#title-slide .author,
-#title-slide .date {
+#title-slide .subtitle::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 5px;
+  margin-top: 36px;
+  background: var(--blue);
+}
+
+#title-slide .quarto-title-authors {
+  display: block;
+  margin: 0;
+}
+
+#title-slide .quarto-title-author {
+  padding: 0;
+  text-align: left;
+}
+
+#title-slide .quarto-title-author-name {
   color: white;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+#title-slide p.date {
+  margin: 8px 0 0 0;
+  color: #8fa3cc;
   font-size: 20px;
+}
+
+#title-slide .slide-number,
+.reveal .slide-menu-button {
+  display: none;
 }
 
 .takeaway {
@@ -368,18 +403,18 @@ $$
 :::
 
 <div class="steps">
-  <div class="step">
-    <div class="step-number">Step 1</div>
-    <div class="step-text">Forecast recorded Manhattan pickups for the next hour</div>
-  </div>
-  <div class="step">
-    <div class="step-number">Step 2</div>
-    <div class="step-text">Add a 231.17-pickup safety adjustment calibrated on July</div>
-  </div>
-  <div class="step">
-    <div class="step-number">Step 3</div>
-    <div class="step-text">Assume two pickups per taxi-hour and round up</div>
-  </div>
+<div class="step">
+<div class="step-number">Step 1</div>
+<div class="step-text">Forecast recorded Manhattan pickups for the next hour</div>
+</div>
+<div class="step">
+<div class="step-number">Step 2</div>
+<div class="step-text">Add a 231.17-pickup safety adjustment calibrated on July</div>
+</div>
+<div class="step">
+<div class="step-number">Step 3</div>
+<div class="step-text">Assume two pickups per taxi-hour and round up</div>
+</div>
 </div>
 
 <div class="caveat">Use this rule for one-hour capacity planning. It does not assign taxis to individual neighborhoods.</div>
@@ -395,22 +430,22 @@ The action is a simple hourly rule. Start with the Random Forest prediction, add
 <div class="takeaway">The Random Forest produced lower held-out operating loss than the weekly seasonal baseline.</div>
 
 <div class="reason-grid">
-  <div>
-    <div class="hero-number">38.86%</div>
-    <div class="hero-label">lower estimated decision loss</div>
-    <div class="hero-sub">August 2026 test set<br>744 hourly decisions</div>
-  </div>
-  <div class="loss-bars">
-    <div class="bar-row">
-      <div class="bar-label"><span>Seasonal naive</span><span>$3,897.28/hour</span></div>
-      <div class="bar-track"><div class="bar-fill baseline"></div></div>
-    </div>
-    <div class="bar-row">
-      <div class="bar-label"><span>Random Forest</span><span>$2,382.85/hour</span></div>
-      <div class="bar-track"><div class="bar-fill rf"></div></div>
-    </div>
-    <div class="test-note">Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.</div>
-  </div>
+<div>
+<div class="hero-number">38.86%</div>
+<div class="hero-label">lower estimated decision loss</div>
+<div class="hero-sub">August 2026 test set<br>744 hourly decisions</div>
+</div>
+<div class="loss-bars">
+<div class="bar-row">
+<div class="bar-label"><span>Seasonal naive</span><span>$3,897.28/hour</span></div>
+<div class="bar-track"><div class="bar-fill baseline"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Random Forest</span><span>$2,382.85/hour</span></div>
+<div class="bar-track"><div class="bar-fill rf"></div></div>
+</div>
+<div class="test-note">Random Forest also reduced August MAE from 445.35 to 283.88 pickups per hour.</div>
+</div>
 </div>
 
 <div class="source">Source: Held-out August evaluation in analysis.ipynb. Dollar values are modeled losses under the same assumptions for both methods.</div>
@@ -424,21 +459,21 @@ The August test month was not used to fit the model, select its settings, or cal
 <div class="takeaway">The recommended allocation still fell below recorded demand during some August hours.</div>
 
 <div class="risk-grid">
-  <div class="risk-main">
-    <div class="risk-number">15.46%</div>
-    <div class="risk-label">modeled shortage probability</div>
-    <div class="risk-count">115 of 744 held-out August hours</div>
-  </div>
-  <div class="risk-details">
-    <div class="risk-detail">
-      <div class="detail-number">452.04</div>
-      <div class="detail-label">average pickups above modeled capacity during shortage hours</div>
-    </div>
-    <div class="risk-detail">
-      <div class="detail-number">2,345.80</div>
-      <div class="detail-label">95th-percentile shortfall during shortage hours</div>
-    </div>
-  </div>
+<div class="risk-main">
+<div class="risk-number">15.46%</div>
+<div class="risk-label">modeled shortage probability</div>
+<div class="risk-count">115 of 744 held-out August hours</div>
+</div>
+<div class="risk-details">
+<div class="risk-detail">
+<div class="detail-number">452.04</div>
+<div class="detail-label">average pickups above modeled capacity during shortage hours</div>
+</div>
+<div class="risk-detail">
+<div class="detail-number">2,345.80</div>
+<div class="detail-label">95th-percentile shortfall during shortage hours</div>
+</div>
+</div>
 </div>
 
 <div class="risk-limit">Recorded pickups are a proxy for demand. This statistic compares observed pickups with assumed capacity and does not directly count passengers who could not obtain a taxi.</div>
@@ -454,16 +489,16 @@ The safety adjustment lowers shortage risk but does not eliminate it. Capacity f
 <div class="takeaway">Better forecasts have measurable value under the project’s loss assumptions.</div>
 
 <div class="value-grid">
-  <div class="value-panel">
-    <div class="value-number">$1,514.43/hour</div>
-    <div class="value-label">improvement already captured</div>
-    <div class="value-text">Random Forest compared with the seasonal-naive allocation rule</div>
-  </div>
-  <div class="value-panel remaining">
-    <div class="value-number">$2,380.91/hour</div>
-    <div class="value-label">remaining theoretical opportunity</div>
-    <div class="value-text">Random Forest compared with perfect advance knowledge of demand</div>
-  </div>
+<div class="value-panel">
+<div class="value-number">$1,514.43/hour</div>
+<div class="value-label">improvement already captured</div>
+<div class="value-text">Random Forest compared with the seasonal-naive allocation rule</div>
+</div>
+<div class="value-panel remaining">
+<div class="value-number">$2,380.91/hour</div>
+<div class="value-label">remaining theoretical opportunity</div>
+<div class="value-text">Random Forest compared with perfect advance knowledge of demand</div>
+</div>
 </div>
 
 <div class="value-bottom">Random Forest captured 38.88% of the total possible improvement over the baseline.</div>
